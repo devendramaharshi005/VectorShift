@@ -1,70 +1,42 @@
-# Getting Started with Create React App
+# VectorShift Frontend Technical Assessment
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains the completed frontend technical assessment for VectorShift. The core objective was to build a React-based node editing pipeline UI that communicates with a FastAPI backend to calculate nodes, edges, and perform Directed Acyclic Graph (DAG) validation.
 
-## Available Scripts
+## Assessment Parts Completed:
 
-In the project directory, you can run:
+1. **Node Abstraction**: Created a reusable `BaseNode` component. Refactored the original `Input`, `Text`, `LLM`, and `Output` nodes. Added 5 new custom flexible nodes (`Math`, `API`, `Database`, `Condition`, `Note`).
+2. **Beautiful Styling**: Hand-built a premium design system from scratch using pure CSS variables and modern `Inter` typography. The UI features responsive glassmorphism, dynamic hover effects, and clean toolbars.
+3. **Dynamic Text Node Logic**: The central Text node automatically resizes its `<textarea>` based on text content. Additionally, entering variables wrapped in double curly braces (e.g. `{{ var_name }}`) immediately parses them using Regular Expressions and dynamically spawns Left Handles (targets) perfectly spaced on the node.
+4. **Backend Integration**: The React app POSTs JSON payloads to the FastAPI backend at `http://localhost:8000/pipelines/parse` containing the `nodes` and `edges`. The backend calculates counts and implements an algorithmic cycle-detection (DFS approach) to identify if the pipeline forms a valid DAG, returning typed data structures via Pydantic back to the frontend.
+5. **Interactive UI Modal**: Instead of a simple alert, analyzing the pipeline triggers a sleek, animated React modal cleanly displaying the pipeline's analytical results.
 
-### `npm start`
+## Getting Started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
+- Node.js (for the React Frontend)
+- Python 3+ (for the FastAPI Backend)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 1. Running the Frontend
+Navigate into the `frontend` directory and start the React app:
+```bash
+cd frontend
+npm install
+npm start
+```
 
-### `npm test`
+### 2. Running the Backend
+Navigate into the `backend` directory, install requirements, and run the Uvicorn server:
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirement.txt
+uvicorn main:app --reload --port 8000
+```
+Note: Ensure you are running Uvicorn on port `8000` so the UI submit button successfully communicates with the API.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Usage
+- Expand your pipeline by dragging and dropping node cards from the top "Pipeline Components" toolbar.
+- Connect outputs (right handles) to inputs (left handles) using the robust ReactFlow canvas.
+- Try creating a variable in the `Text` node by typing `{{ any_variable_name }}`.
+- Click `Submit Pipeline` at the bottom of the screen to send your pipeline's Directed Graph over the network to FastAPI for cycle detection!
